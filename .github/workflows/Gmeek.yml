@@ -59,6 +59,7 @@ jobs:
           cd /opt/Gmeek/
           mkdir -p backup docs/post
           python Gmeek.py ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} --issue_number "$ISSUE_NUMBER"
+          python "$GITHUB_WORKSPACE/.github/scripts/use_course_image_urls.py" docs/post "https://li331368859.github.io/Database/"
           cp -a /opt/Gmeek/docs ${{ github.workspace }} 
           cp -a /opt/Gmeek/backup ${{ github.workspace }} 
           cp /opt/Gmeek/blogBase.json ${{ github.workspace }} 
