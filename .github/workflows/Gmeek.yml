@@ -2,8 +2,13 @@ name: build Gmeek
 
 on:
   workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number to publish (leave blank to rebuild all posts)"
+        required: false
+        type: string
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled]
   schedule:
     - cron: "0 16 * * *"
     
@@ -11,7 +16,7 @@ jobs:
   build:
     name: Generate blog
     runs-on: ubuntu-latest
-    if: ${{ github.event.repository.owner.id == github.event.sender.id || github.event_name == 'schedule' }}
+    if: ${{ (github.event.repository.owner.id == github.event.sender.id || github.event_name == 'schedule') && (github.event_name != 'issues' || github.event.issue.labels[0] != null) }}
     permissions: write-all
     steps:
       - name: Checkout
@@ -47,10 +52,13 @@ jobs:
           pip install -r /opt/Gmeek/requirements.txt
 
       - name: Generate new html
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number || '0' }}
         run: |
           cp -r ./* /opt/Gmeek/
           cd /opt/Gmeek/
-          python Gmeek.py ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} --issue_number '${{ github.event.issue.number }}'
+          mkdir -p backup
+          python Gmeek.py ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} --issue_number "$ISSUE_NUMBER"
           cp -a /opt/Gmeek/docs ${{ github.workspace }} 
           cp -a /opt/Gmeek/backup ${{ github.workspace }} 
           cp /opt/Gmeek/blogBase.json ${{ github.workspace }} 
