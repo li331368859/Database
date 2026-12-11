@@ -1,5 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Blog Title</title><link>https://li331368859.github.io/Database</link><description>Blog description</description><copyright>Blog Title</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/favicons/favicon.svg</url><title>avatar</title><link>https://li331368859.github.io/Database</link></image><lastBuildDate>Fri, 11 Dec 2026 07:31:40 +0000</lastBuildDate><managingEditor>Blog Title</managingEditor><ttl>60</ttl><webMaster>Blog Title</webMaster><item><title>实验二：打造自己的奶茶菜单</title><link>https://li331368859.github.io/Database/post/shi-yan-er-%EF%BC%9A-da-zao-zi-ji-de-nai-cha-cai-dan.html</link><description># 实验二：打造自己的奶茶菜单
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Blog Title</title><link>https://li331368859.github.io/Database</link><description>Blog description</description><copyright>Blog Title</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/favicons/favicon.svg</url><title>avatar</title><link>https://li331368859.github.io/Database</link></image><lastBuildDate>Fri, 11 Dec 2026 07:36:18 +0000</lastBuildDate><managingEditor>Blog Title</managingEditor><ttl>60</ttl><webMaster>Blog Title</webMaster><item><title>实验三：奶茶店迎来了第一批顾客</title><link>https://li331368859.github.io/Database/post/shi-yan-san-%EF%BC%9A-nai-cha-dian-ying-lai-le-di-yi-pi-gu-ke.html</link><description># 实验三：奶茶店迎来了第一批顾客
+
+[下载本实验代码包](https://li331368859.github.io/Database/code/lab03.rar)
+
+&gt; 数据库实训 · Day 3 | 关系型数据库与多表关联查询
+
+![3](https://li331368859.github.io/Database/assets/lab03/3.jpeg)
+
+## 一、实验背景
+
+昨天，我们已经完成了一份可以搜索、调价、管理库存和上下架的数字化奶茶菜单。</description><guid isPermaLink="true">https://li331368859.github.io/Database/post/shi-yan-san-%EF%BC%9A-nai-cha-dian-ying-lai-le-di-yi-pi-gu-ke.html</guid><pubDate>Fri, 11 Dec 2026 07:35:52 +0000</pubDate></item><item><title>实验二：打造自己的奶茶菜单</title><link>https://li331368859.github.io/Database/post/shi-yan-er-%EF%BC%9A-da-zao-zi-ji-de-nai-cha-cai-dan.html</link><description># 实验二：打造自己的奶茶菜单
 
 [下载本实验代码包](https://raw.githubusercontent.com/li331368859/Database/main/code/lab02.rar)
 
