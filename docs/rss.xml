@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>数据库实训v1.0</title><link>https://li331368859.github.io/Database</link><description>零基础完成奶茶店数据库系统</description><copyright>数据库实训v1.0</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/favicons/favicon.svg</url><title>avatar</title><link>https://li331368859.github.io/Database</link></image><lastBuildDate>Fri, 11 Dec 2026 07:56:03 +0000</lastBuildDate><managingEditor>数据库实训v1.0</managingEditor><ttl>60</ttl><webMaster>数据库实训v1.0</webMaster><item><title>实验七：成为一名数据驱动的店长</title><link>https://li331368859.github.io/Database/post/shi-yan-qi-%EF%BC%9A-cheng-wei-yi-ming-shu-ju-qu-dong-de-dian-chang.html</link><description># 实验七：成为一名数据驱动的店长
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>数据库实训v1.0</title><link>https://li331368859.github.io/Database</link><description>零基础完成奶茶店数据库系统</description><copyright>数据库实训v1.0</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/favicons/favicon.svg</url><title>avatar</title><link>https://li331368859.github.io/Database</link></image><lastBuildDate>Fri, 11 Dec 2026 08:02:38 +0000</lastBuildDate><managingEditor>数据库实训v1.0</managingEditor><ttl>60</ttl><webMaster>数据库实训v1.0</webMaster><item><title>实验七：成为一名数据驱动的店长</title><link>https://li331368859.github.io/Database/post/shi-yan-qi-%EF%BC%9A-cheng-wei-yi-ming-shu-ju-qu-dong-de-dian-chang.html</link><description># 实验七：成为一名数据驱动的店长
 
 [下载本实验代码包](https://li331368859.github.io/Database/code/lab07.rar) · [下载应用模板（app_day07.zip）](https://li331368859.github.io/Database/code/app_day07.zip)
 
@@ -61,11 +61,11 @@
 
 昨天，我们的奶茶店正式开业，并将第一批商品保存在 MySQL 数据库中。</description><guid isPermaLink="true">https://li331368859.github.io/Database/post/shi-yan-er-%EF%BC%9A-da-zao-zi-ji-de-nai-cha-cai-dan.html</guid><pubDate>Fri, 11 Dec 2026 07:31:15 +0000</pubDate></item><item><title>实验一：我的奶茶店开业了</title><link>https://li331368859.github.io/Database/post/shi-yan-yi-%EF%BC%9A-wo-de-nai-cha-dian-kai-ye-le.html</link><description># 实验一：我的奶茶店开业了
 
-[下载本实验代码包](https://raw.githubusercontent.com/li331368859/Database/main/code/lab01.rar)
+[下载本实验代码包](https://li331368859.github.io/Database/code/lab01.rar)
 
 &gt; 数据库实训 · Day 1 | 认识数据库与 MySQL 基础操作
 
-![校园奶茶店开业](https://raw.githubusercontent.com/li331368859/Database/main/assets/lab01/1.jpeg)
+![校园奶茶店开业](https://li331368859.github.io/Database/assets/lab01/1.jpeg)
 
 ## 一、实验背景
 
