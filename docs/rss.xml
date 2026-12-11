@@ -1,5 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Blog Title</title><link>https://li331368859.github.io/Database</link><description>Blog description</description><copyright>Blog Title</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/favicons/favicon.svg</url><title>avatar</title><link>https://li331368859.github.io/Database</link></image><lastBuildDate>Fri, 11 Dec 2026 07:23:29 +0000</lastBuildDate><managingEditor>Blog Title</managingEditor><ttl>60</ttl><webMaster>Blog Title</webMaster><item><title>实验一：我的奶茶店开业了</title><link>https://li331368859.github.io/Database/post/shi-yan-yi-%EF%BC%9A-wo-de-nai-cha-dian-kai-ye-le.html</link><description># 实验一：我的奶茶店开业了
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Blog Title</title><link>https://li331368859.github.io/Database</link><description>Blog description</description><copyright>Blog Title</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/favicons/favicon.svg</url><title>avatar</title><link>https://li331368859.github.io/Database</link></image><lastBuildDate>Fri, 11 Dec 2026 07:31:40 +0000</lastBuildDate><managingEditor>Blog Title</managingEditor><ttl>60</ttl><webMaster>Blog Title</webMaster><item><title>实验二：打造自己的奶茶菜单</title><link>https://li331368859.github.io/Database/post/shi-yan-er-%EF%BC%9A-da-zao-zi-ji-de-nai-cha-cai-dan.html</link><description># 实验二：打造自己的奶茶菜单
+
+[下载本实验代码包](https://raw.githubusercontent.com/li331368859/Database/main/code/lab02.rar)
+
+&gt; 数据库实训 · Day 2 | 数据的增删改查与数据完整性 
+
+![v](https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/2.jpeg)
+
+## 一、实验背景
+
+昨天，我们的奶茶店正式开业，并将第一批商品保存在 MySQL 数据库中。</description><guid isPermaLink="true">https://li331368859.github.io/Database/post/shi-yan-er-%EF%BC%9A-da-zao-zi-ji-de-nai-cha-cai-dan.html</guid><pubDate>Fri, 11 Dec 2026 07:31:15 +0000</pubDate></item><item><title>实验一：我的奶茶店开业了</title><link>https://li331368859.github.io/Database/post/shi-yan-yi-%EF%BC%9A-wo-de-nai-cha-dian-kai-ye-le.html</link><description># 实验一：我的奶茶店开业了
 
 [下载本实验代码包](https://raw.githubusercontent.com/li331368859/Database/main/code/lab01.rar)
 
