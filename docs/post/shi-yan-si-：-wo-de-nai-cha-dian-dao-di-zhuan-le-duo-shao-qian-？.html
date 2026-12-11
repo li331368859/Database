@@ -108,7 +108,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <blockquote>
 <p>数据库实训 · Day 4 | SQL 查询统计与经营分析</p>
 </blockquote>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/91c7804a58fa63929ea6b2845ce99281cc0d576a20913ea49d9da2dded7c0342/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f342e6a706567"><img src="https://camo.githubusercontent.com/91c7804a58fa63929ea6b2845ce99281cc0d576a20913ea49d9da2dded7c0342/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f342e6a706567" alt="4" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/4.jpeg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/91c7804a58fa63929ea6b2845ce99281cc0d576a20913ea49d9da2dded7c0342/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f342e6a706567"><img src="https://li331368859.github.io/Database/assets/lab04/4.jpeg" alt="4" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/4.jpeg" style="max-width: 100%;"></a></p>
 <h2>一、实验背景</h2>
 <p>昨天，我们已经能够查询每一笔订单，知道谁在什么时候购买了什么奶茶。但是，如果店里积累了一万多笔订单，老板还要一条一条地查看小票吗？</p>
 <p>假如你就是店长，你可能更关心这些问题：一共卖了多少杯奶茶？营业额是多少？销量最高的商品一定最赚钱吗？哪些顾客值得重点维护？</p>
@@ -194,7 +194,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </tbody>
 </table></markdown-accessiblity-table>
 <p>注意，一笔订单可以买多杯奶茶，所以订单数和销量不是同一个概念。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6c0c293aecc334d681973149bc7edc81d08bcb6797b76918c6f3830362cecc7b/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373130333732393932382e706e67"><img src="https://camo.githubusercontent.com/6c0c293aecc334d681973149bc7edc81d08bcb6797b76918c6f3830362cecc7b/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373130333732393932382e706e67" alt="image-20261207103729928" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/image-20261207103729928.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6c0c293aecc334d681973149bc7edc81d08bcb6797b76918c6f3830362cecc7b/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373130333732393932382e706e67"><img src="https://li331368859.github.io/Database/assets/lab04/image-20261207103729928.png" alt="image-20261207103729928" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/image-20261207103729928.png" style="max-width: 100%;"></a></p>
 <h3>4.2 营业额不等于利润</h3>
 <p>一杯珍珠奶茶成交价16元，制作成本6元，卖出两杯：销售额是32元，商品成本是12元，商品毛利是20元。</p>
 <markdown-accessiblity-table><table role="table">
@@ -331,7 +331,7 @@ WITH digits <span class="pl-k">AS</span> (
 <span class="pl-k">HAVING</span> <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span>) <span class="pl-k">&gt;=</span> <span class="pl-c1">2</span>
 <span class="pl-k">ORDER BY</span> total_quantity <span class="pl-k">DESC</span>;</pre></div>
 <p>WHERE 先筛选12月份的订单，GROUP BY 再按商品分组，HAVING 最后筛选累计销量不少于2杯的商品。标准结果为珍珠奶茶4杯、茉莉奶绿3杯。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/251b9c1767df626e2de9c4210f681c841a372716e94f93637cce704f89a91c63/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373131303232363538382e706e67"><img src="https://camo.githubusercontent.com/251b9c1767df626e2de9c4210f681c841a372716e94f93637cce704f89a91c63/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373131303232363538382e706e67" alt="image-20261207110226588" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/image-20261207110226588.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/251b9c1767df626e2de9c4210f681c841a372716e94f93637cce704f89a91c63/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373131303232363538382e706e67"><img src="https://li331368859.github.io/Database/assets/lab04/image-20261207110226588.png" alt="image-20261207110226588" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/image-20261207110226588.png" style="max-width: 100%;"></a></p>
 <h4>步骤 3：使用简单子查询（进阶）</h4>
 <p>找出单杯成交价高于所有订单记录平均单杯成交价的订单，先执行括号中的查询，再执行完整语句：</p>
 <div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">AVG</span>(unit_price) <span class="pl-k">FROM</span> orders;
