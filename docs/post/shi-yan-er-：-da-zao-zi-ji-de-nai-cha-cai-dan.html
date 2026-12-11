@@ -12,11 +12,11 @@
     </script>
 <meta name="description" content="# 实验二：打造自己的奶茶菜单
 
-[下载本实验代码包](https://raw.githubusercontent.com/li331368859/Database/main/code/lab02.rar)
+[下载本实验代码包](https://li331368859.github.io/Database/code/lab02.rar)
 
 > 数据库实训 · Day 2 | 数据的增删改查与数据完整性 
 
-![v](https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/2.jpeg)
+![v](https://li331368859.github.io/Database/assets/lab02/2.jpeg)
 
 ## 一、实验背景
 
@@ -24,11 +24,11 @@
 <meta property="og:title" content="实验二：打造自己的奶茶菜单">
 <meta property="og:description" content="# 实验二：打造自己的奶茶菜单
 
-[下载本实验代码包](https://raw.githubusercontent.com/li331368859/Database/main/code/lab02.rar)
+[下载本实验代码包](https://li331368859.github.io/Database/code/lab02.rar)
 
 > 数据库实训 · Day 2 | 数据的增删改查与数据完整性 
 
-![v](https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/2.jpeg)
+![v](https://li331368859.github.io/Database/assets/lab02/2.jpeg)
 
 ## 一、实验背景
 
@@ -104,11 +104,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
     <div id="content">
 <div class="markdown-body" id="postBody"><h1>实验二：打造自己的奶茶菜单</h1>
-<p><a href="https://raw.githubusercontent.com/li331368859/Database/main/code/lab02.rar" rel="nofollow">下载本实验代码包</a></p>
+<p><a href="https://li331368859.github.io/Database/code/lab02.rar" rel="nofollow">下载本实验代码包</a></p>
 <blockquote>
 <p>数据库实训 · Day 2 | 数据的增删改查与数据完整性</p>
 </blockquote>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/2.jpeg"><img src="https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/2.jpeg" alt="v" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1272f123b96aea2e1580a538e9001cd2ba4455d7de6ef971bdd3619f7a7200ab/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230322f322e6a706567"><img src="https://camo.githubusercontent.com/1272f123b96aea2e1580a538e9001cd2ba4455d7de6ef971bdd3619f7a7200ab/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230322f322e6a706567" alt="v" data-canonical-src="https://li331368859.github.io/Database/assets/lab02/2.jpeg" style="max-width: 100%;"></a></p>
 <h2>一、实验背景</h2>
 <p>昨天，我们的奶茶店正式开业，并将第一批商品保存在 MySQL 数据库中。今天，店里迎来了新的经营任务：推出新品、调整售价、下架销量不好的商品，还要回答顾客提出的各种问题。</p>
 <p>比如，一位顾客只有 20 元预算，想知道有哪些饮品可以买；另一位顾客喜欢带有“奶”字的饮品，想快速找到相关商品。如果菜单中有几十种饮品，逐条寻找显然不太方便。</p>
@@ -204,7 +204,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-k">*</span> <span class="pl-k">FROM</span> myshop <span class="pl-k">WHERE</span> product_id <span class="pl-k">=</span> <span class="pl-c1">1</span>;</pre></div>
 <p>这条语句只查询编号为 1 的商品。WHERE 不仅可以用于查询，还可以用于修改和删除数据。</p>
 <p><strong>特别注意：</strong> UPDATE 或 DELETE 如果没有 WHERE，可能会修改或删除整张表中的记录。今天养成一个习惯：先用 SELECT 确认目标，再执行 UPDATE 或 DELETE。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/image-20261206215347059.png"><img src="https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/image-20261206215347059.png" alt="image-20261206215347059" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ef1fbd3e2a6d036a75efa87b9c347b22073397c12f5067a77191279c94e21429/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230322f696d6167652d32303236313230363231353334373035392e706e67"><img src="https://camo.githubusercontent.com/ef1fbd3e2a6d036a75efa87b9c347b22073397c12f5067a77191279c94e21429/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230322f696d6167652d32303236313230363231353334373035392e706e67" alt="image-20261206215347059" data-canonical-src="https://li331368859.github.io/Database/assets/lab02/image-20261206215347059.png" style="max-width: 100%;"></a></p>
 <h3>4.3 数据类型与数据约束有什么区别？</h3>
 <p>数据类型规定一个字段可以保存哪一类数据；数据约束进一步规定什么样的数据才是合法的。</p>
 <p>例如，售价是 DECIMAL 类型，可以保存 15.50，也可以保存 -15.50。但现实中奶茶的售价不应该是负数，所以我们还需要设置 CHECK 约束。</p>
@@ -245,7 +245,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </tbody>
 </table></markdown-accessiblity-table>
 <p>昨天我们已经为商品编号设置了主键和自动编号，今天继续完善其他规则。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/image-20261206215750498.png"><img src="https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/image-20261206215750498.png" alt="image-20261206215750498" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4e22792a0673de5c0153b3c309fd07ceda41d68c158afb7f7d666ce8cd9526d4/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230322f696d6167652d32303236313230363231353735303439382e706e67"><img src="https://camo.githubusercontent.com/4e22792a0673de5c0153b3c309fd07ceda41d68c158afb7f7d666ce8cd9526d4/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230322f696d6167652d32303236313230363231353735303439382e706e67" alt="image-20261206215750498" data-canonical-src="https://li331368859.github.io/Database/assets/lab02/image-20261206215750498.png" style="max-width: 100%;"></a></p>
 <h2>五、实验任务与操作步骤</h2>
 <blockquote>
 <p>操作约定：每次只选中当前步骤的 SQL 并运行，观察结果后再继续。不要点击运行全部脚本。以下结果以实验一的五款示例奶茶为基础；新增字段、约束等结构修改语句只需成功执行一次。</p>
@@ -526,7 +526,7 @@ DESCRIBE myshop;
 <span class="pl-k">SELECT</span> name, price <span class="pl-k">FROM</span> myshop <span class="pl-k">WHERE</span> status <span class="pl-k">=</span> <span class="pl-c1">1</span>;
 <span class="pl-k">SELECT</span> name, price <span class="pl-k">FROM</span> myshop <span class="pl-k">WHERE</span> status <span class="pl-k">=</span> <span class="pl-c1">0</span>;</pre></div>
 <p>预期结果：在售菜单中不再显示原味奶茶，下架列表中仍能找到它。记录没有被删除，只是状态发生变化。这种方式称为逻辑删除，在本项目中也称商品下架。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/image-20261206225148455.png"><img src="https://raw.githubusercontent.com/li331368859/Database/main/assets/lab02/image-20261206225148455.png" alt="image-20261206225148455" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6a04b8ff72b9344a2b351dc9f734a71ef9d968a58d1fefd14d5281b974dab45c/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230322f696d6167652d32303236313230363232353134383435352e706e67"><img src="https://camo.githubusercontent.com/6a04b8ff72b9344a2b351dc9f734a71ef9d968a58d1fefd14d5281b974dab45c/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230322f696d6167652d32303236313230363232353134383435352e706e67" alt="image-20261206225148455" data-canonical-src="https://li331368859.github.io/Database/assets/lab02/image-20261206225148455.png" style="max-width: 100%;"></a></p>
 <h4>步骤 4：体验重新上架</h4>
 <p>如果原味奶茶重新供应，只需执行：</p>
 <div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">UPDATE</span> myshop <span class="pl-k">SET</span> status <span class="pl-k">=</span> <span class="pl-c1">1</span>

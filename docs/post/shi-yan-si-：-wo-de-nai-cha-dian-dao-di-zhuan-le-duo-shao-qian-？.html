@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    
+    <link rel="icon" href="https://github.githubassets.com/favicons/favicon.svg"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="# 实验四：我的奶茶店到底赚了多少钱？
+
+[下载本实验代码包](https://li331368859.github.io/Database/code/lab04.rar)
+
+> 数据库实训 · Day 4 | SQL 查询统计与经营分析
+
+![4](https://li331368859.github.io/Database/assets/lab04/4.jpeg)
+
+## 一、实验背景
+
+昨天，我们已经能够查询每一笔订单，知道谁在什么时候购买了什么奶茶。">
+<meta property="og:title" content="实验四：我的奶茶店到底赚了多少钱？">
+<meta property="og:description" content="# 实验四：我的奶茶店到底赚了多少钱？
+
+[下载本实验代码包](https://li331368859.github.io/Database/code/lab04.rar)
+
+> 数据库实训 · Day 4 | SQL 查询统计与经营分析
+
+![4](https://li331368859.github.io/Database/assets/lab04/4.jpeg)
+
+## 一、实验背景
+
+昨天，我们已经能够查询每一笔订单，知道谁在什么时候购买了什么奶茶。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://li331368859.github.io/Database/post/shi-yan-si-%EF%BC%9A-wo-de-nai-cha-dian-dao-di-zhuan-le-duo-shao-qian-%EF%BC%9F.html">
+<meta property="og:image" content="https://github.githubassets.com/favicons/favicon.svg">
+<title>实验四：我的奶茶店到底赚了多少钱？</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">实验四：我的奶茶店到底赚了多少钱？</h1>
+<div class="title-right">
+    <a href="https://li331368859.github.io/Database" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/li331368859/Database/issues/5" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><h1>实验四：我的奶茶店到底赚了多少钱？</h1>
+<p><a href="https://li331368859.github.io/Database/code/lab04.rar" rel="nofollow">下载本实验代码包</a></p>
+<blockquote>
+<p>数据库实训 · Day 4 | SQL 查询统计与经营分析</p>
+</blockquote>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/91c7804a58fa63929ea6b2845ce99281cc0d576a20913ea49d9da2dded7c0342/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f342e6a706567"><img src="https://camo.githubusercontent.com/91c7804a58fa63929ea6b2845ce99281cc0d576a20913ea49d9da2dded7c0342/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f342e6a706567" alt="4" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/4.jpeg" style="max-width: 100%;"></a></p>
+<h2>一、实验背景</h2>
+<p>昨天，我们已经能够查询每一笔订单，知道谁在什么时候购买了什么奶茶。但是，如果店里积累了一万多笔订单，老板还要一条一条地查看小票吗？</p>
+<p>假如你就是店长，你可能更关心这些问题：一共卖了多少杯奶茶？营业额是多少？销量最高的商品一定最赚钱吗？哪些顾客值得重点维护？</p>
+<p>今天，我们不再满足于查询单条数据，而是让 MySQL 帮我们统计大量订单，从中找到有价值的信息。<strong>今天的最终任务是完成一份奶茶店经营分析报表，并根据数据提出自己的经营建议。</strong></p>
+<h2>二、实验目标</h2>
+<ul>
+<li>使用 COUNT、SUM、AVG、MAX、MIN 统计经营指标。</li>
+<li>理解 GROUP BY 的分组思想，使用 JOIN 完成商品和顾客统计。</li>
+<li>理解 WHERE 与 HAVING 的区别，掌握简单的日期函数和子查询。</li>
+<li>使用 CASE WHEN 对顾客消费金额进行分类。</li>
+<li>区分销售额、商品毛利和净利润，能够根据查询结果提出经营建议。</li>
+</ul>
+<h2>三、实验环境</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>工具</th>
+<th>本次实验中的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 11</td>
+<td>实验室电脑的操作系统</td>
+</tr>
+<tr>
+<td>MySQL Community Server 8.4 LTS</td>
+<td>存储与统计订单数据</td>
+</tr>
+<tr>
+<td>Navicat</td>
+<td>执行 SQL、查看并导出查询结果</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>软件已提前配置，无须安装。沿用 <code class="notranslate">tea_student</code> 课程账号、<code class="notranslate">milk_tea_shop</code> 数据库及 <code class="notranslate">myshop</code>、<code class="notranslate">customers</code>、<code class="notranslate">orders</code> 三张表。</p>
+<h3>3.1 继续使用自己的课程文件夹</h3>
+<pre lang="text" class="notranslate"><code class="notranslate">E:\数据库实训\学号姓名\
+├── data\       原始数据、查询结果及每日数据库备份
+├── sql\        day01.sql、day02.sql、day03.sql、day04.sql
+├── images\     实验过程截图
+├── reports\    Word 实验报告
+└── app\        后续网页程序
+</code></pre>
+<p>当天 SQL 保存为 <code class="notranslate">sql\day04.sql</code>，备份保存为 <code class="notranslate">data\day04_backup.sql</code>，截图命名为 <code class="notranslate">day04_01.png</code> 等。如果电脑已经自动还原，先按教师讲解的方法恢复实验三的数据库及账号；数据完整时不要重复导入。</p>
+<h2>四、先认识几个概念</h2>
+<h3>4.1 一条记录与一组记录</h3>
+<p>之前的 SELECT 可以找到某一笔订单的金额。今天我们希望把很多笔订单的金额加起来，这就需要聚合函数。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>函数</th>
+<th>作用</th>
+<th>生活中的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COUNT(*)</td>
+<td>统计记录行数</td>
+<td>数一共有多少张小票</td>
+</tr>
+<tr>
+<td>SUM(字段或表达式)</td>
+<td>求和</td>
+<td>把所有小票金额加起来</td>
+</tr>
+<tr>
+<td>AVG(字段或表达式)</td>
+<td>求平均值</td>
+<td>平均每笔订单花多少钱</td>
+</tr>
+<tr>
+<td>MAX(字段或表达式)</td>
+<td>求最大值</td>
+<td>金额最大的一笔订单</td>
+</tr>
+<tr>
+<td>MIN(字段或表达式)</td>
+<td>求最小值</td>
+<td>金额最小的一笔订单</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>注意，一笔订单可以买多杯奶茶，所以订单数和销量不是同一个概念。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6c0c293aecc334d681973149bc7edc81d08bcb6797b76918c6f3830362cecc7b/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373130333732393932382e706e67"><img src="https://camo.githubusercontent.com/6c0c293aecc334d681973149bc7edc81d08bcb6797b76918c6f3830362cecc7b/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373130333732393932382e706e67" alt="image-20261207103729928" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/image-20261207103729928.png" style="max-width: 100%;"></a></p>
+<h3>4.2 营业额不等于利润</h3>
+<p>一杯珍珠奶茶成交价16元，制作成本6元，卖出两杯：销售额是32元，商品成本是12元，商品毛利是20元。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>指标</th>
+<th>计算方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>销售额</td>
+<td>quantity * unit_price</td>
+</tr>
+<tr>
+<td>商品成本</td>
+<td>quantity * unit_cost</td>
+</tr>
+<tr>
+<td>商品毛利</td>
+<td>quantity * (unit_price - unit_cost)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>这里必须使用订单表保存的成交单价和成交时成本，而不是商品表中的当前价格。商品毛利也不是净利润，因为我们尚未扣除房租、人工、水电等费用。</p>
+<h2>五、实验任务与操作步骤</h2>
+<blockquote>
+<p>每次选中当前步骤的 SQL 执行，观察结果再继续。今天除补充模拟历史订单外，主要使用 SELECT，不需要修改原有表结构。</p>
+</blockquote>
+<h3>任务一：检查昨天的订单，并完成第一次经营统计</h3>
+<h4>步骤 1：连接数据库</h4>
+<p>按 <code class="notranslate">Win + R</code>，输入 <code class="notranslate">services.msc</code>，确认 MySQL 服务正在运行。打开 Navicat，连接昨天使用的数据库，在 <code class="notranslate">milk_tea_shop</code> 下新建查询。</p>
+<div class="highlight highlight-source-sql"><pre class="notranslate">USE milk_tea_shop;
+SHOW TABLES;
+<span class="pl-k">SELECT</span> <span class="pl-k">*</span> <span class="pl-k">FROM</span> orders <span class="pl-k">ORDER BY</span> order_id;</pre></div>
+<p>预期结果：三张业务表均存在。实验三标准数据包含六笔订单。</p>
+<h4>步骤 2：统计订单数、销量和销售额</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">COUNT</span>(<span class="pl-k">*</span>) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>订单数<span class="pl-pds">'</span></span>,
+       <span class="pl-c1">SUM</span>(quantity) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>销量<span class="pl-pds">'</span></span>,
+       <span class="pl-c1">SUM</span>(quantity <span class="pl-k">*</span> unit_price) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>销售额<span class="pl-pds">'</span></span>
+<span class="pl-k">FROM</span> orders;</pre></div>
+<p>COUNT(*) 统计有多少条订单记录；SUM(quantity) 将每条订单的杯数相加；SUM(quantity * unit_price) 先计算每笔订单金额，再将金额相加。</p>
+<p><strong>阶段成果 1：</strong> 能够区分订单数量、商品销量和销售额，并得到第一份汇总结果。</p>
+<h3>任务二：让奶茶店拥有一万多笔订单</h3>
+<h4>步骤 1：检查模拟数据所需的商品和顾客</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> name, price, cost <span class="pl-k">FROM</span> myshop
+<span class="pl-k">WHERE</span> name <span class="pl-k">IN</span> (<span class="pl-s"><span class="pl-pds">'</span>珍珠奶茶<span class="pl-pds">'</span></span>,<span class="pl-s"><span class="pl-pds">'</span>杨枝甘露<span class="pl-pds">'</span></span>,<span class="pl-s"><span class="pl-pds">'</span>芋泥波波<span class="pl-pds">'</span></span>,<span class="pl-s"><span class="pl-pds">'</span>茉莉奶绿<span class="pl-pds">'</span></span>,<span class="pl-s"><span class="pl-pds">'</span>椰椰拿铁<span class="pl-pds">'</span></span>);
+
+<span class="pl-k">SELECT</span> name, phone <span class="pl-k">FROM</span> customers
+<span class="pl-k">WHERE</span> phone <span class="pl-k">IN</span> (<span class="pl-s"><span class="pl-pds">'</span>13800000001<span class="pl-pds">'</span></span>,<span class="pl-s"><span class="pl-pds">'</span>13800000002<span class="pl-pds">'</span></span>,<span class="pl-s"><span class="pl-pds">'</span>13800000003<span class="pl-pds">'</span></span>,<span class="pl-s"><span class="pl-pds">'</span>13800000004<span class="pl-pds">'</span></span>);</pre></div>
+<p>预期结果：五款商品、四位顾客均存在。</p>
+<h4>步骤 2：导入模拟历史订单</h4>
+<p>教师提供的下面这段 SQL 用于生成 10000 笔模拟订单。今天不要求理解生成数字的部分，只需知道它会为已有顾客和商品建立历史交易记录。每笔模拟订单的时间在 2026 年11月1日开始的连续10000分钟内，使用不同时间标识；不会扣减当前库存。小刘仍然没有订单。</p>
+<p>先检查模拟日期范围是否已有数据：</p>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">COUNT</span>(<span class="pl-k">*</span>) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>已有模拟期间订单数<span class="pl-pds">'</span></span>
+<span class="pl-k">FROM</span> orders
+<span class="pl-k">WHERE</span> order_time <span class="pl-k">&gt;=</span> <span class="pl-s"><span class="pl-pds">'</span>2026-11-01 00:00:00<span class="pl-pds">'</span></span>
+  <span class="pl-k">AND</span> order_time <span class="pl-k">&lt;</span> <span class="pl-s"><span class="pl-pds">'</span>2026-11-08 00:00:00<span class="pl-pds">'</span></span>;</pre></div>
+<p>第一次执行应为0；</p>
+<p>确认结果为0后，完整选中以下一条 SQL 执行一次：</p>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">INSERT INTO</span> orders (customer_id, product_id, quantity, unit_price, unit_cost, order_time)
+WITH digits <span class="pl-k">AS</span> (
+    <span class="pl-k">SELECT</span> <span class="pl-c1">0</span> <span class="pl-k">AS</span> d <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">1</span> <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">2</span>
+    <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">3</span> <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">4</span> <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">5</span>
+    <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">6</span> <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">7</span> <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">8</span> <span class="pl-k">UNION ALL</span> <span class="pl-k">SELECT</span> <span class="pl-c1">9</span>
+), numbers <span class="pl-k">AS</span> (
+    <span class="pl-k">SELECT</span> <span class="pl-c1">a</span>.<span class="pl-c1">d</span> <span class="pl-k">+</span> <span class="pl-c1">10</span><span class="pl-k">*</span><span class="pl-c1">b</span>.<span class="pl-c1">d</span> <span class="pl-k">+</span> <span class="pl-c1">100</span><span class="pl-k">*</span><span class="pl-c1">c</span>.<span class="pl-c1">d</span> <span class="pl-k">+</span> <span class="pl-c1">1000</span><span class="pl-k">*</span><span class="pl-c1">e</span>.<span class="pl-c1">d</span> <span class="pl-k">AS</span> n
+    <span class="pl-k">FROM</span> digits a <span class="pl-k">CROSS JOIN</span> digits b
+    <span class="pl-k">CROSS JOIN</span> digits c <span class="pl-k">CROSS JOIN</span> digits e
+)
+<span class="pl-k">SELECT</span> <span class="pl-c1">c</span>.<span class="pl-c1">customer_id</span>, <span class="pl-c1">p</span>.<span class="pl-c1">product_id</span>, <span class="pl-c1">1</span> <span class="pl-k">+</span> MOD(FLOOR(n<span class="pl-k">/</span><span class="pl-c1">10</span>), <span class="pl-c1">3</span>),
+       <span class="pl-c1">p</span>.<span class="pl-c1">price</span>, <span class="pl-c1">p</span>.<span class="pl-c1">cost</span>, TIMESTAMPADD(MINUTE, n, <span class="pl-s"><span class="pl-pds">'</span>2026-11-01 00:00:00<span class="pl-pds">'</span></span>)
+<span class="pl-k">FROM</span> numbers
+<span class="pl-k">JOIN</span> customers c <span class="pl-k">ON</span> <span class="pl-c1">c</span>.<span class="pl-c1">phone</span> <span class="pl-k">=</span> CASE MOD(n, <span class="pl-c1">4</span>)
+    WHEN <span class="pl-c1">0</span> THEN <span class="pl-s"><span class="pl-pds">'</span>13800000001<span class="pl-pds">'</span></span> WHEN <span class="pl-c1">1</span> THEN <span class="pl-s"><span class="pl-pds">'</span>13800000002<span class="pl-pds">'</span></span>
+    WHEN <span class="pl-c1">2</span> THEN <span class="pl-s"><span class="pl-pds">'</span>13800000003<span class="pl-pds">'</span></span> ELSE <span class="pl-s"><span class="pl-pds">'</span>13800000004<span class="pl-pds">'</span></span> END
+<span class="pl-k">JOIN</span> myshop p <span class="pl-k">ON</span> <span class="pl-c1">p</span>.<span class="pl-c1">name</span> <span class="pl-k">=</span> CASE
+    WHEN MOD(n, <span class="pl-c1">10</span>) <span class="pl-k">&lt;</span> <span class="pl-c1">4</span> THEN <span class="pl-s"><span class="pl-pds">'</span>珍珠奶茶<span class="pl-pds">'</span></span>
+    WHEN MOD(n, <span class="pl-c1">10</span>) <span class="pl-k">&lt;</span> <span class="pl-c1">6</span> THEN <span class="pl-s"><span class="pl-pds">'</span>杨枝甘露<span class="pl-pds">'</span></span>
+    WHEN MOD(n, <span class="pl-c1">10</span>) <span class="pl-k">&lt;</span> <span class="pl-c1">8</span> THEN <span class="pl-s"><span class="pl-pds">'</span>芋泥波波<span class="pl-pds">'</span></span>
+    WHEN MOD(n, <span class="pl-c1">10</span>) <span class="pl-k">=</span> <span class="pl-c1">8</span> THEN <span class="pl-s"><span class="pl-pds">'</span>茉莉奶绿<span class="pl-pds">'</span></span>
+    ELSE <span class="pl-s"><span class="pl-pds">'</span>椰椰拿铁<span class="pl-pds">'</span></span> END
+<span class="pl-k">WHERE</span> NOT EXISTS (
+    <span class="pl-k">SELECT</span> <span class="pl-c1">1</span> <span class="pl-k">FROM</span> orders o
+    <span class="pl-k">WHERE</span> <span class="pl-c1">o</span>.<span class="pl-c1">order_time</span> <span class="pl-k">=</span> TIMESTAMPADD(MINUTE, n, <span class="pl-s"><span class="pl-pds">'</span>2026-11-01 00:00:00<span class="pl-pds">'</span></span>)
+);</pre></div>
+<p>上述脚本使用已有商品价格作为模拟历史价格。</p>
+<h4>步骤 3：重新统计经营指标</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">COUNT</span>(<span class="pl-k">*</span>) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>订单数<span class="pl-pds">'</span></span>, <span class="pl-c1">SUM</span>(quantity) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>销量<span class="pl-pds">'</span></span>,
+       <span class="pl-c1">SUM</span>(quantity <span class="pl-k">*</span> unit_price) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>销售额<span class="pl-pds">'</span></span>,
+       <span class="pl-c1">SUM</span>(quantity <span class="pl-k">*</span> (unit_price <span class="pl-k">-</span> unit_cost)) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>商品毛利<span class="pl-pds">'</span></span>,
+       ROUND(<span class="pl-c1">AVG</span>(quantity <span class="pl-k">*</span> unit_price), <span class="pl-c1">2</span>) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>平均订单金额<span class="pl-pds">'</span></span>,
+       <span class="pl-c1">MAX</span>(quantity <span class="pl-k">*</span> unit_price) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>最大订单金额<span class="pl-pds">'</span></span>,
+       <span class="pl-c1">MIN</span>(quantity <span class="pl-k">*</span> unit_price) <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>最小订单金额<span class="pl-pds">'</span></span>
+<span class="pl-k">FROM</span> orders;</pre></div>
+<p>ROUND(数值, 2) 将结果四舍五入到两位小数。AVG 在这里计算的是每笔订单的平均金额，不是每杯奶茶的平均售价。</p>
+<p><strong>阶段成果 2：</strong> 保留昨天的六笔订单，并新增10000笔模拟历史订单，得到完整的经营指标统计结果。</p>
+<h3>任务三：找出奶茶店最受欢迎的商品</h3>
+<h4>步骤 1：认识 GROUP BY</h4>
+<p>假如老板把小票按照奶茶名称分别放进几个盒子，再计算每个盒子的销量，这就是分组统计的思想。</p>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> product_id, <span class="pl-c1">SUM</span>(quantity) <span class="pl-k">AS</span> total_quantity
+<span class="pl-k">FROM</span> orders
+<span class="pl-k">GROUP BY</span> product_id;</pre></div>
+<p>GROUP BY product_id 将相同商品编号的订单归为一组。SUM 不再计算整张表的销量，而是分别计算每组销量。</p>
+<h4>步骤 2：显示商品名称并制作销售排行榜</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">p</span>.<span class="pl-c1">name</span> <span class="pl-k">AS</span> <span class="pl-s"><span class="pl-pds">'</span>商品名称<span class="pl-pds">'</span></span>,
+       <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span>) <span class="pl-k">AS</span> total_quantity,
+       <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span> <span class="pl-k">*</span> <span class="pl-c1">o</span>.<span class="pl-c1">unit_price</span>) <span class="pl-k">AS</span> revenue,
+       <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span> <span class="pl-k">*</span> (<span class="pl-c1">o</span>.<span class="pl-c1">unit_price</span> <span class="pl-k">-</span> <span class="pl-c1">o</span>.<span class="pl-c1">unit_cost</span>)) <span class="pl-k">AS</span> gross_profit
+<span class="pl-k">FROM</span> orders <span class="pl-k">AS</span> o
+<span class="pl-k">INNER JOIN</span> myshop <span class="pl-k">AS</span> p <span class="pl-k">ON</span> <span class="pl-c1">o</span>.<span class="pl-c1">product_id</span> <span class="pl-k">=</span> <span class="pl-c1">p</span>.<span class="pl-c1">product_id</span>
+<span class="pl-k">GROUP BY</span> <span class="pl-c1">p</span>.<span class="pl-c1">product_id</span>, <span class="pl-c1">p</span>.<span class="pl-c1">name</span>
+<span class="pl-k">ORDER BY</span> total_quantity <span class="pl-k">DESC</span>, <span class="pl-c1">p</span>.<span class="pl-c1">product_id</span>;</pre></div>
+<p>先通过 JOIN 找到商品名称，再按商品编号和名称分组，最后按销量降序排列。total_quantity、revenue、gross_profit 分别是给统计列起的别名。</p>
+<h4>步骤 3：独立修改排序方式</h4>
+<p>将上一条 SQL 最后的 ORDER BY 改为 <code class="notranslate">ORDER BY gross_profit DESC, p.product_id;</code>，查看商品毛利排行榜。再试试增加 <code class="notranslate">LIMIT 3</code>，只显示前三名。</p>
+<p><strong>阶段成果 3：</strong> 完成销量和毛利排行榜，理解分组统计与排序的配合使用。</p>
+<h3>任务四：筛选表现优秀的商品</h3>
+<h4>步骤 1：使用 HAVING 筛选销量超过3000杯的商品</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">p</span>.<span class="pl-c1">name</span>, <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span>) <span class="pl-k">AS</span> total_quantity
+<span class="pl-k">FROM</span> orders <span class="pl-k">AS</span> o
+<span class="pl-k">INNER JOIN</span> myshop <span class="pl-k">AS</span> p <span class="pl-k">ON</span> <span class="pl-c1">o</span>.<span class="pl-c1">product_id</span> <span class="pl-k">=</span> <span class="pl-c1">p</span>.<span class="pl-c1">product_id</span>
+<span class="pl-k">GROUP BY</span> <span class="pl-c1">p</span>.<span class="pl-c1">product_id</span>, <span class="pl-c1">p</span>.<span class="pl-c1">name</span>
+<span class="pl-k">HAVING</span> <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span>) <span class="pl-k">&gt;</span> <span class="pl-c1">3000</span>
+<span class="pl-k">ORDER BY</span> total_quantity <span class="pl-k">DESC</span>;</pre></div>
+<p>标准数据中应得到珍珠奶茶、杨枝甘露、芋泥波波三款商品。</p>
+<h4>步骤 2：对比 WHERE 和 HAVING</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">p</span>.<span class="pl-c1">name</span>, <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span>) <span class="pl-k">AS</span> total_quantity
+<span class="pl-k">FROM</span> orders <span class="pl-k">AS</span> o
+<span class="pl-k">INNER JOIN</span> myshop <span class="pl-k">AS</span> p <span class="pl-k">ON</span> <span class="pl-c1">o</span>.<span class="pl-c1">product_id</span> <span class="pl-k">=</span> <span class="pl-c1">p</span>.<span class="pl-c1">product_id</span>
+<span class="pl-k">WHERE</span> <span class="pl-c1">o</span>.<span class="pl-c1">order_time</span> <span class="pl-k">&gt;=</span> <span class="pl-s"><span class="pl-pds">'</span>2026-12-01<span class="pl-pds">'</span></span>
+  <span class="pl-k">AND</span> <span class="pl-c1">o</span>.<span class="pl-c1">order_time</span> <span class="pl-k">&lt;</span> <span class="pl-s"><span class="pl-pds">'</span>2027-01-01<span class="pl-pds">'</span></span>
+<span class="pl-k">GROUP BY</span> <span class="pl-c1">p</span>.<span class="pl-c1">product_id</span>, <span class="pl-c1">p</span>.<span class="pl-c1">name</span>
+<span class="pl-k">HAVING</span> <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span>) <span class="pl-k">&gt;=</span> <span class="pl-c1">2</span>
+<span class="pl-k">ORDER BY</span> total_quantity <span class="pl-k">DESC</span>;</pre></div>
+<p>WHERE 先筛选12月份的订单，GROUP BY 再按商品分组，HAVING 最后筛选累计销量不少于2杯的商品。标准结果为珍珠奶茶4杯、茉莉奶绿3杯。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/251b9c1767df626e2de9c4210f681c841a372716e94f93637cce704f89a91c63/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373131303232363538382e706e67"><img src="https://camo.githubusercontent.com/251b9c1767df626e2de9c4210f681c841a372716e94f93637cce704f89a91c63/68747470733a2f2f6c693333313336383835392e6769746875622e696f2f44617461626173652f6173736574732f6c616230342f696d6167652d32303236313230373131303232363538382e706e67" alt="image-20261207110226588" data-canonical-src="https://li331368859.github.io/Database/assets/lab04/image-20261207110226588.png" style="max-width: 100%;"></a></p>
+<h4>步骤 3：使用简单子查询（进阶）</h4>
+<p>找出单杯成交价高于所有订单记录平均单杯成交价的订单，先执行括号中的查询，再执行完整语句：</p>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">AVG</span>(unit_price) <span class="pl-k">FROM</span> orders;
+
+<span class="pl-k">SELECT</span> order_id, unit_price, quantity
+<span class="pl-k">FROM</span> orders
+<span class="pl-k">WHERE</span> unit_price <span class="pl-k">&gt;</span> (<span class="pl-k">SELECT</span> <span class="pl-c1">AVG</span>(unit_price) <span class="pl-k">FROM</span> orders)
+<span class="pl-k">ORDER BY</span> order_id
+<span class="pl-k">LIMIT</span> <span class="pl-c1">10</span>;</pre></div>
+<p>括号里的 SELECT 称为子查询，它先得到一个平均值，外层查询再使用这个值筛选订单。这里的平均值按订单记录计算，不是按销量加权的平均售价。LIMIT 只限制展示的记录数。</p>
+<p><strong>阶段成果 4：</strong> 能够根据统计条件筛选商品，并理解 WHERE 和 HAVING 的不同用途；学有余力的同学完成子查询。</p>
+<h3>任务五：看看哪一天的生意最好</h3>
+<h4>步骤 1：从下单时间提取日期</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> order_time, <span class="pl-k">DATE</span>(order_time) <span class="pl-k">AS</span> sale_date
+<span class="pl-k">FROM</span> orders
+<span class="pl-k">ORDER BY</span> order_id
+<span class="pl-k">LIMIT</span> <span class="pl-c1">5</span>;</pre></div>
+<p>DATE() 从日期时间中提取年月日，例如 <code class="notranslate">2026-12-03 10:00:00</code> 变为 <code class="notranslate">2026-12-03</code>。原数据不会改变。</p>
+<h4>步骤 2：制作每日经营报表</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-k">DATE</span>(order_time) <span class="pl-k">AS</span> sale_date,
+       <span class="pl-c1">COUNT</span>(<span class="pl-k">*</span>) <span class="pl-k">AS</span> order_count,
+       <span class="pl-c1">SUM</span>(quantity) <span class="pl-k">AS</span> total_quantity,
+       <span class="pl-c1">SUM</span>(quantity <span class="pl-k">*</span> unit_price) <span class="pl-k">AS</span> revenue
+<span class="pl-k">FROM</span> orders
+<span class="pl-k">GROUP BY</span> <span class="pl-k">DATE</span>(order_time)
+<span class="pl-k">ORDER BY</span> sale_date;</pre></div>
+<p>将最后一行改成 <code class="notranslate">ORDER BY revenue DESC, sale_date LIMIT 1;</code>，找出销售额最高的一天。</p>
+<h4>步骤 3：导出经营报表</h4>
+<p>在 Navicat 查询结果区域使用导出功能（具体菜单因版本而异），选择 CSV，保存为 <code class="notranslate">E:\数据库实训\学号姓名\data\day04_daily_sales.csv</code>，优先使用 UTF-8 编码。</p>
+<p><strong>阶段成果 5：</strong> 获得按日统计的经营数据，并保存一份可以被 Excel 或后续 Python 程序读取的报表。</p>
+<h3>任务六：认识奶茶店的顾客</h3>
+<h4>步骤 1：统计每位顾客的消费金额</h4>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">c</span>.<span class="pl-c1">customer_id</span>, <span class="pl-c1">c</span>.<span class="pl-c1">name</span>,
+       <span class="pl-c1">COUNT</span>(<span class="pl-c1">o</span>.<span class="pl-c1">order_id</span>) <span class="pl-k">AS</span> order_count,
+       COALESCE(<span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span> <span class="pl-k">*</span> <span class="pl-c1">o</span>.<span class="pl-c1">unit_price</span>), <span class="pl-c1">0</span>) <span class="pl-k">AS</span> total_spent
+<span class="pl-k">FROM</span> customers <span class="pl-k">AS</span> c
+<span class="pl-k">LEFT JOIN</span> orders <span class="pl-k">AS</span> o <span class="pl-k">ON</span> <span class="pl-c1">c</span>.<span class="pl-c1">customer_id</span> <span class="pl-k">=</span> <span class="pl-c1">o</span>.<span class="pl-c1">customer_id</span>
+<span class="pl-k">GROUP BY</span> <span class="pl-c1">c</span>.<span class="pl-c1">customer_id</span>, <span class="pl-c1">c</span>.<span class="pl-c1">name</span>
+<span class="pl-k">ORDER BY</span> total_spent <span class="pl-k">DESC</span>, <span class="pl-c1">c</span>.<span class="pl-c1">customer_id</span>;</pre></div>
+<p>使用 LEFT JOIN 是为了保留没有消费过的顾客。COUNT(o.order_id) 只统计实际存在的订单编号；如果使用 COUNT(*)，小刘那条没有订单的关联记录也会被计为1。COALESCE(表达式, 0) 将 NULL 替换为0，方便阅读统计结果。</p>
+<p>预期结果：五位顾客均出现，小刘的订单数和累计消费金额均为0。</p>
+<h4>步骤 2：给顾客划分消费等级</h4>
+<p>为了体验 CASE WHEN，我们暂时规定：消费累计达到80000元为高消费顾客，达到50000元为活跃顾客，其余为普通顾客。</p>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">SELECT</span> <span class="pl-c1">c</span>.<span class="pl-c1">name</span>,
+       COALESCE(<span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span> <span class="pl-k">*</span> <span class="pl-c1">o</span>.<span class="pl-c1">unit_price</span>), <span class="pl-c1">0</span>) <span class="pl-k">AS</span> total_spent,
+       CASE
+           WHEN <span class="pl-c1">COUNT</span>(<span class="pl-c1">o</span>.<span class="pl-c1">order_id</span>) <span class="pl-k">=</span> <span class="pl-c1">0</span> THEN <span class="pl-s"><span class="pl-pds">'</span>尚未消费<span class="pl-pds">'</span></span>
+           WHEN <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span> <span class="pl-k">*</span> <span class="pl-c1">o</span>.<span class="pl-c1">unit_price</span>) <span class="pl-k">&gt;=</span> <span class="pl-c1">80000</span> THEN <span class="pl-s"><span class="pl-pds">'</span>高消费顾客<span class="pl-pds">'</span></span>
+           WHEN <span class="pl-c1">SUM</span>(<span class="pl-c1">o</span>.<span class="pl-c1">quantity</span> <span class="pl-k">*</span> <span class="pl-c1">o</span>.<span class="pl-c1">unit_price</span>) <span class="pl-k">&gt;=</span> <span class="pl-c1">50000</span> THEN <span class="pl-s"><span class="pl-pds">'</span>活跃顾客<span class="pl-pds">'</span></span>
+           ELSE <span class="pl-s"><span class="pl-pds">'</span>普通顾客<span class="pl-pds">'</span></span>
+       END <span class="pl-k">AS</span> customer_level
+<span class="pl-k">FROM</span> customers <span class="pl-k">AS</span> c
+<span class="pl-k">LEFT JOIN</span> orders <span class="pl-k">AS</span> o <span class="pl-k">ON</span> <span class="pl-c1">c</span>.<span class="pl-c1">customer_id</span> <span class="pl-k">=</span> <span class="pl-c1">o</span>.<span class="pl-c1">customer_id</span>
+<span class="pl-k">GROUP BY</span> <span class="pl-c1">c</span>.<span class="pl-c1">customer_id</span>, <span class="pl-c1">c</span>.<span class="pl-c1">name</span>
+<span class="pl-k">ORDER BY</span> total_spent <span class="pl-k">DESC</span>, <span class="pl-c1">c</span>.<span class="pl-c1">customer_id</span>;</pre></div>
+<p>CASE WHEN 类似生活中的“如果……就……”。数据库从上往下检查条件，满足哪一个就返回对应的文字，所有条件都不满足则执行 ELSE，END 表示判断结束。</p>
+<h4>步骤 3：提出自己的经营建议</h4>
+<p>根据商品毛利排行榜和顾客统计，写出两条建议，每条至少引用一个查询结果中的数字。例如，考虑优先推广哪款饮品、怎样让尚未消费的顾客体验新品。不要只写“提高销量”“加强宣传”等没有数据依据的结论。</p>
+<p><strong>阶段成果 6：</strong> 完成顾客消费统计与分类，形成自己的经营分析结论。</p>
+<h2>六、当日成果验收与提交</h2>
+<p>今天的最终成果是 <strong>奶茶店经营分析报表 V4.0</strong>。</p>
+<h3>6.1 保存与读取 SQL 脚本</h3>
+<p>将正常执行的 SQL 按任务顺序保存至 <code class="notranslate">E:\数据库实训\学号姓名\sql\day04.sql</code>。在 Navicat 查询编辑器使用“文件 → 另存为”（以实际版本为准），或复制到记事本另存为 UTF-8 的 .sql 文件。下次打开脚本后只执行需要的语句，不要重复生成订单。</p>
+<p>按教师讲解的方法备份三张表的结构和数据至 <code class="notranslate">E:\数据库实训\学号姓名\data\day04_backup.sql</code>，确认文件存在、非空且修改已提交。</p>
+<h3>6.2 Word 实验报告提交要求</h3>
+<p>将关键截图、经营建议和三个思考题答案放在同一个 Word 文档，无须封面、目录或复杂排版。</p>
+<p>文件名：<code class="notranslate">学号姓名实验四.docx</code>，例如 <code class="notranslate">20260001张三实验四.docx</code>。</p>
+<p>保存位置：<code class="notranslate">E:\数据库实训\学号姓名\reports\学号姓名实验四.docx</code>。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">实验四：我的奶茶店到底赚了多少钱？
+学号：________    姓名：________
+
+一、成果验收
+成果验收一：经营指标汇总
+（截图：订单数、销量、销售额、商品毛利等查询结果）
+
+成果验收二：商品排行与每日销售报表
+（截图：毛利排行榜、HAVING 筛选结果、每日经营报表）
+
+成果验收三：顾客消费分析
+（截图：顾客分类结果；结合查询数字写出两条经营建议）
+
+二、思考题
+思考题一：……
+答：……
+思考题二：……
+答：……
+思考题三：……
+答：……
+</code></pre>
+<p>思考题见第八部分。使用 <code class="notranslate">Win + Shift + S</code> 截取关键 SQL 和查询结果，保存至 images 文件夹后插入 Word，不展示密码或真实个人信息。</p>
+<p>提交前确认：</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 模拟订单已生成，昨天的业务数据没有被删除。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 完成经营指标统计、商品排行、每日销售报表及顾客分析。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 保存 day04.sql、day04_backup.sql、每日销售 CSV、截图与 Word 报告至 E 盘。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Word 包含三个成果验收项、两条经营建议和三个思考题答案，文件名正确。</li>
+</ul>
+<p>向教师指定的课程作业位置提交 Word，其余文件保留供下一次实验使用。</p>
+<h2>七、常见问题与排查方法</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因与处理方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>订单数不是10006</td>
+<td>检查昨天数据及模拟日期范围内记录数，不要重复运行生成语句。</td>
+</tr>
+<tr>
+<td>模拟订单生成数量不足</td>
+<td>检查五款商品和四个指定手机号是否存在，先请教师处理。</td>
+</tr>
+<tr>
+<td>Invalid use of group function</td>
+<td>可能在 WHERE 中直接使用 SUM 等聚合函数，应考虑 HAVING。</td>
+</tr>
+<tr>
+<td>GROUP BY 报错</td>
+<td>检查 SELECT 中未聚合的字段是否列在 GROUP BY 中。</td>
+</tr>
+<tr>
+<td>销售额与示例不同</td>
+<td>检查订单的数量及成交单价，不能使用商品当前售价替代。</td>
+</tr>
+<tr>
+<td>没有订单的顾客未显示</td>
+<td>检查是否使用 LEFT JOIN 而不是 INNER JOIN。</td>
+</tr>
+<tr>
+<td>小刘的订单数为1</td>
+<td>检查是否误用 COUNT(*)，应统计 COUNT(o.order_id)。</td>
+</tr>
+<tr>
+<td>CSV 中文乱码</td>
+<td>导出或重新打开时选择 UTF-8 编码。</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>八、自主探索与课后思考</h2>
+<h3>自主探索（选做）</h3>
+<ol>
+<li>找出所有商品的销量，包括从未售出的商品。提示：以 myshop 为左表，LEFT JOIN orders，使用 COALESCE 将空值转为0。</li>
+<li>使用 <code class="notranslate">CONCAT(LEFT(phone, 3), '****', RIGHT(phone, 4))</code> 展示脱敏后的顾客手机号，观察 LEFT、RIGHT 和 CONCAT 的作用。</li>
+</ol>
+<h3>思考题</h3>
+<ol>
+<li>为什么 COUNT(*) 和 SUM(quantity) 的结果不同？销售额和商品毛利又有什么区别？结合一笔订单举例。</li>
+<li>WHERE 与 HAVING 有什么区别？如果需要筛选12月份且累计销量超过一定数量的商品，应分别在哪个位置写条件？</li>
+<li>为什么计算历史销售额与商品毛利时应使用 orders 表中的 unit_price 和 unit_cost，而不是 myshop 表的 price 和 cost？如果商品涨价会发生什么？</li>
+</ol></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://li331368859.github.io/Database">Blog Title</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if(""!=""){
+    var startSite=new Date("");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","li331368859/Database");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+
+
+</html>
