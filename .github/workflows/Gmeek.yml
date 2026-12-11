@@ -72,6 +72,10 @@ jobs:
           git push || echo "nothing to push"
           sleep 3
           
+      - name: Include lesson resources in Pages artifact
+        run: |
+          cp -a assets code docs/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
